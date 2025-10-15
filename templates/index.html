@@ -12,22 +12,38 @@
     <div class="card shadow-sm">
       <div class="card-body p-4">
         <h1 class="h4 mb-3">Gerador de ARPs</h1>
-        <p class="text-muted">Envie o <strong>MODELO_ARP.docx</strong> e a <strong>PROPOSTA_ATUALIZADA.docx</strong>. O sistema gera uma ARP por fornecedor com a tabela de itens copiada integralmente.</p>
+        <p class="text-muted">
+          Envie o <strong>MODELO_ARP.docx</strong> (com a tag <code>{{TABELA_ITENS}}</code>) e a
+          <strong>PROPOSTA_ATUALIZADA.docx</strong>. O sistema gera uma ARP por fornecedor mantendo a tabela de itens exatamente como na proposta.
+        </p>
         <form action="/gerar" method="post" enctype="multipart/form-data" class="vstack gap-3">
-          <div><label class="form-label">MODELO_ARP.docx</label>
-            <input class="form-control" type="file" name="modelo_arp" accept=".docx" required></div>
-          <div><label class="form-label">PROPOSTA_ATUALIZADA.docx</label>
-            <input class="form-control" type="file" name="proposta_atualizada" accept=".docx" required></div>
+          <div>
+            <label class="form-label">MODELO_ARP.docx</label>
+            <input class="form-control" type="file" name="modelo_arp" accept=".docx" required>
+          </div>
+          <div>
+            <label class="form-label">PROPOSTA_ATUALIZADA.docx</label>
+            <input class="form-control" type="file" name="proposta_atualizada" accept=".docx" required>
+          </div>
           <div class="row g-3">
-            <div class="col-md-4"><label class="form-label">Ano</label><input class="form-control" type="number" name="ano" required></div>
-            <div class="col-md-4"><label class="form-label">Número inicial</label><input class="form-control" type="number" name="numero_inicial" required></div>
-            <div class="col-md-4"><label class="form-label">Data da assinatura</label><input class="form-control" type="text" name="data_assinatura" required placeholder="15/10/2025"></div>
+            <div class="col-md-4">
+              <label class="form-label">Ano</label>
+              <input class="form-control" type="number" name="ano" required placeholder="2025">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Número inicial</label>
+              <input class="form-control" type="number" name="numero_inicial" required placeholder="74">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Data da assinatura</label>
+              <input class="form-control" type="text" name="data_assinatura" required placeholder="15/10/2025">
+            </div>
           </div>
           <button class="btn btn-primary mt-3" type="submit">Gerar ARPs</button>
         </form>
       </div>
     </div>
-    <p class="text-center text-muted small mt-3">Dica: o modelo deve conter {{TABELA_ITENS}}</p>
+    <p class="text-center text-muted small mt-3">Dica: a tag <code>{{TABELA_ITENS}}</code> indica onde a tabela copiada deve ser inserida.</p>
   </div>
 </div>
 </body>
